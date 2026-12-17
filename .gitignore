@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+*.blend1
+*.blend2
+pipeline/out/*
+!pipeline/out/.gitkeep
+.browser_cache/
+*.log
+*.pid
+.DS_Store
+.env
+config/config.yaml

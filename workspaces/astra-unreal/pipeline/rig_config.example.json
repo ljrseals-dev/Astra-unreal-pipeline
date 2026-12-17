@@ -1,0 +1,52 @@
+{
+  "bones": [
+    {
+      "name": "root",
+      "head": [0.0, 0.0, 0.0],
+      "tail": [0.0, 0.0, 0.1],
+      "parent": null
+    },
+    {
+      "name": "pelvis",
+      "head": [0.0, 0.0, 1.0],
+      "tail": [0.0, 0.0, 1.2],
+      "parent": "root"
+    },
+    {
+      "name": "thigh_l",
+      "head": [0.15, 0.0, 1.0],
+      "tail": [0.15, 0.0, 0.5],
+      "parent": "pelvis"
+    },
+    {
+      "name": "thigh_r",
+      "head": [-0.15, 0.0, 1.0],
+      "tail": [-0.15, 0.0, 0.5],
+      "parent": "pelvis"
+    },
+    {
+      "name": "calf_l",
+      "head": [0.15, 0.0, 0.5],
+      "tail": [0.15, 0.0, 0.1],
+      "parent": "thigh_l"
+    },
+    {
+      "name": "calf_r",
+      "head": [-0.15, 0.0, 0.5],
+      "tail": [-0.15, 0.0, 0.1],
+      "parent": "thigh_r"
+    },
+    {
+      "name": "foot_l",
+      "head": [0.15, 0.0, 0.1],
+      "tail": [0.15, 0.15, 0.05],
+      "parent": "calf_l"
+    },
+    {
+      "name": "foot_r",
+      "head": [-0.15, 0.0, 0.1],
+      "tail": [-0.15, 0.15, 0.05],
+      "parent": "calf_r"
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AstraUnrealAssetManifest",
+  "type": "object",
+  "required": ["pipeline_version", "units", "fps", "skeleton", "meshes", "animations", "sockets"],
+  "properties": {
+    "pipeline_version": { "type": "string" },
+    "units": { "enum": ["cm", "m"] },
+    "fps": { "type": "integer", "minimum": 24, "maximum": 120 },
+    "coordinate_system": {
+      "type": "object",
+      "required": ["up_axis", "forward_axis", "handedness"],
+      "properties": {
+        "up_axis": { "enum": ["Z", "Y"] },
+        "forward_axis": { "enum": ["-Y", "X", "Y"] },
+        "handedness": { "enum": ["left", "right"] }
+      }
+    },
+    "skeleton": {
+      "type": "object",
+      "required": ["root_bone", "pelvis_bone", "bones"],
+      "properties": {
+        "root_bone": { "type": "string" },
+        "pelvis_bone": { "type": "string" },
+        "bones": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "meshes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "file", "skeleton"],
+        "properties": {
+          "name": { "type": "string" },
+          "file": { "type": "string" },
+          "skeleton": { "type": "string" },
+          "collision_proxy": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "animations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "file", "start", "end", "loop"],
+        "properties": {
+          "name": { "type": "string" },
+          "file": { "type": "string" },
+          "start": { "type": "integer" },
+          "end": { "type": "integer" },
+          "loop": { "type": "boolean" },
+          "root_motion": { "type": "boolean" },
+          "tags": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "sockets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "bone", "purpose"],
+        "properties": {
+          "name": { "type": "string" },
+          "bone": { "type": "string" },
+          "purpose": {
+            "enum": ["ik_foot", "ik_hand", "weapon", "camera", "waterline", "terrain_probe"]
+          }
+        }
+      }
+    }
+  }
+}
